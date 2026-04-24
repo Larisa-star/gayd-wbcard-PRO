@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ГАЙД — WB Card Generator PRO 2.0</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, #0a0e27 0%, #0f1a3a 30%, #0a0e27 100%);
+            color: #e0e6f0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .bg-glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .bg-glow-1 { width: 600px; height: 600px; background: #e91e90; top: -100px; right: -100px; animation: floatGlow 12s ease-in-out infinite; }
+        .bg-glow-2 { width: 500px; height: 500px; background: #00d4aa; bottom: 200px; left: -150px; animation: floatGlow 15s ease-in-out infinite reverse; }
+        .bg-glow-3 { width: 400px; height: 400px; background: #1e6aff; bottom: -50px; right: 20%; animation: floatGlow 10s ease-in-out infinite; }
+
+        @keyframes floatGlow {
+            0%, 100% { transform: translate(0,0) scale(1); }
+            33% { transform: translate(30px,-40px) scale(1.1); }
+            66% { transform: translate(-20px,20px) scale(0.95); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 24px 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== Header ===== */
+        .header {
+            text-align: center;
+            margin-bottom: 52px;
+            animation: fadeInDown .8s ease-out;
+        }
+        .header-label {
+            display: inline-block;
+            font-size: 11px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase;
+            color: #00d4aa;
+            background: rgba(0,212,170,.08);
+            border: 1px solid rgba(0,212,170,.2);
+            padding: 8px 24px; border-radius: 50px;
+            margin-bottom: 28px;
+        }
+        .header h1 {
+            font-size: clamp(26px,5vw,42px); font-weight: 900; line-height: 1.15;
+            background: linear-gradient(135deg,#ff6ec4 0%,#00d4aa 50%,#4e8eff 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header h1 span {
+            display: block; font-size: clamp(18px,3vw,26px); font-weight: 600; margin-top: 6px;
+            background: linear-gradient(135deg,#c0c8e0,#8892b0);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header-sub {
+            margin-top: 18px; font-size: 15px; color: #8892b0; line-height: 1.7; max-width: 600px; margin-left: auto; margin-right: auto;
+        }
+        .divider { width: 80px; height: 3px; margin: 28px auto; border-radius: 3px; background: linear-gradient(90deg,#e91e90,#00d4aa,#1e6aff); }
+
+        /* ===== Cards ===== */
+        .card {
+            background: rgba(255,255,255,.03);
+            border: 1px solid rgba(255,255,255,.06);
+            border-radius: 20px;
+            padding: 40px 36px;
+            margin-bottom: 28px;
+            position: relative; overflow: hidden;
+            transition: all .5s cubic-bezier(.23,1,.32,1);
+            animation: fadeInUp .6s ease-out both;
+        }
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg,transparent,#e91e90,#00d4aa,#1e6aff,transparent);
+            opacity: 0; transition: opacity .5s;
+        }
+        .card::after {
+            content: ''; position: absolute; inset: 0; border-radius: 20px;
+            background: radial-gradient(ellipse at var(--x,50%) var(--y,50%),rgba(0,212,170,.06) 0%,transparent 60%);
+            pointer-events: none; opacity: 0; transition: opacity .5s;
+        }
+        .card:hover { border-color: rgba(0,212,170,.15); background: rgba(255,255,255,.05); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,.3),0 0 40px rgba(233,30,144,.05),0 0 40px rgba(0,212,170,.05); }
+        .card:hover::before, .card:hover::after { opacity: 1; }
+
+        .card:nth-child(1){animation-delay:.1s}
+        .card:nth-child(2){animation-delay:.15s}
+        .card:nth-child(3){animation-delay:.2s}
+        .card:nth-child(4){animation-delay:.25s}
+        .card:nth-child(5){animation-delay:.3s}
+        .card:nth-child(6){animation-delay:.35s}
+        .card:nth-child(7){animation-delay:.4s}
+        .card:nth-child(8){animation-delay:.45s}
+        .card:nth-child(9){animation-delay:.5s}
+        .card:nth-child(10){animation-delay:.55s}
+
+        .card-icon {
+            width: 48px; height: 48px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; margin-bottom: 20px;
+        }
+        .card-icon.pink  { background: linear-gradient(135deg,rgba(233,30,144,.15),rgba(233,30,144,.05)); border: 1px solid rgba(233,30,144,.2); }
+        .card-icon.teal  { background: linear-gradient(135deg,rgba(0,212,170,.15),rgba(0,212,170,.05));   border: 1px solid rgba(0,212,170,.2); }
+        .card-icon.blue  { background: linear-gradient(135deg,rgba(30,106,255,.15),rgba(30,106,255,.05)); border: 1px solid rgba(30,106,255,.2); }
+        .card-icon.purple{ background: linear-gradient(135deg,rgba(168,85,247,.15),rgba(168,85,247,.05)); border: 1px solid rgba(168,85,247,.2); }
+
+        .card h2 { font-size: 22px; font-weight: 800; margin-bottom: 18px; color: #fff; }
+        .card h2 .hl-pink { color: #ff6ec4; }
+        .card h2 .hl-teal { color: #00d4aa; }
+        .card h2 .hl-blue { color: #4e8eff; }
+        .card h2 .hl-purple { color: #a855f7; }
+
+        .card p   { font-size: 15.5px; line-height: 1.75; color: #9ba4bf; margin-bottom: 14px; }
+        .card p:last-child { margin-bottom: 0; }
+        .card p strong { color: #e0e6f0; font-weight: 600; }
+
+        /* ===== Step numbers ===== */
+        .step-num {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 36px; height: 36px; border-radius: 10px; font-size: 15px; font-weight: 800;
+            margin-bottom: 14px; color: #fff;
+        }
+        .step-num.s1 { background: linear-gradient(135deg,#e91e90,#ff6ec4); }
+        .step-num.s2 { background: linear-gradient(135deg,#00d4aa,#00f5c8); }
+        .step-num.s3 { background: linear-gradient(135deg,#1e6aff,#4e8eff); }
+        .step-num.s4 { background: linear-gradient(135deg,#a855f7,#c084fc); }
+        .step-num.s5 { background: linear-gradient(135deg,#e91e90,#1e6aff); }
+
+        /* ===== Inline badge ===== */
+        .gpt-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(135deg,rgba(0,212,170,.1),rgba(78,142,255,.1));
+            border: 1px solid rgba(0,212,170,.2); border-radius: 10px;
+            padding: 10px 18px; margin: 10px 0;
+            font-size: 14px; font-weight: 700; color: #00d4aa; letter-spacing: .5px;
+        }
+        .gpt-badge span { font-size: 16px; }
+
+        /* ===== Prompt box ===== */
+        .prompt-box {
+            background: rgba(0,0,0,.35);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 14px;
+            padding: 22px 26px;
+            margin: 16px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.75;
+            color: #00d4aa;
+            position: relative;
+            overflow: hidden;
+        }
+        .prompt-box::before {
+            content: 'ПРОМТ';
+            position: absolute; top: 10px; right: 14px;
+            font-family: 'Inter', sans-serif;
+            font-size: 9px; font-weight: 700; letter-spacing: 2px;
+            color: rgba(255,255,255,.15);
+        }
+        .prompt-box .comment { color: #6b7394; }
+
+        /* ===== Quote block ===== */
+        .quote-block {
+            border-left: 3px solid; border-image: linear-gradient(to bottom,#e91e90,#00d4aa) 1;
+            padding: 16px 24px; margin: 18px 0;
+            background: rgba(255,255,255,.02); border-radius: 0 12px 12px 0;
+        }
+        .quote-block p { font-size: 15.5px !important; font-style: italic; color: #c0c8e0 !important; font-weight: 500; }
+
+        /* ===== Checklist ===== */
+        .check-list { list-style: none; }
+        .check-list li {
+            font-size: 15.5px; color: #c0c8e0; padding: 12px 0 12px 36px;
+            position: relative; line-height: 1.6;
+            border-bottom: 1px solid rgba(255,255,255,.04);
+        }
+        .check-list li:last-child { border-bottom: none; }
+        .check-list li::before { content: '✔'; position: absolute; left: 0; font-size: 15px; color: #00d4aa; font-weight: 700; }
+
+        /* ===== Feature rows ===== */
+        .feature-row { display: flex; align-items: flex-start; gap: 14px; padding: 10px 0; }
+        .feature-row .dot { flex-shrink: 0; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; }
+        .feature-row .dot.pink   { background: #e91e90; box-shadow: 0 0 10px rgba(233,30,144,.4); }
+        .feature-row .dot.teal   { background: #00d4aa; box-shadow: 0 0 10px rgba(0,212,170,.4); }
+        .feature-row .dot.blue   { background: #4e8eff; box-shadow: 0 0 10px rgba(78,142,255,.4); }
+        .feature-row .dot.purple { background: #a855f7; box-shadow: 0 0 10px rgba(168,85,247,.4); }
+        .feature-row span { font-size: 15px; color: #c0c8e0; line-height: 1.6; }
+
+        /* ===== Screenshot placeholder ===== */
+        .screen-placeholder {
+            background: rgba(255,255,255,.02);
+            border: 1px dashed rgba(255,255,255,.1);
+            border-radius: 14px;
+            padding: 40px 24px;
+            text-align: center;
+            margin: 20px 0;
+            color: #4a5172;
+            font-size: 13px;
+        }
+
+        /* ===== Format grid ===== */
+        .format-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+        .format-item {
+            background: rgba(255,255,255,.03);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 14px; padding: 24px; text-align: center;
+            transition: all .4s ease;
+        }
+        .format-item:hover { border-color: rgba(0,212,170,.25); background: rgba(0,212,170,.04); transform: translateY(-2px); }
+        .format-item .fmt-icon { font-size: 28px; margin-bottom: 12px; }
+        .format-item h3 { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+        .format-item p  { font-size: 13px !important; color: #8892b0 !important; margin-bottom: 0 !important; }
+
+        /* ===== Tip box ===== */
+        .tip-box {
+            background: linear-gradient(135deg,rgba(233,30,144,.06),rgba(0,212,170,.06));
+            border: 1px solid rgba(0,212,170,.12);
+            border-radius: 14px; padding: 20px 24px; margin: 18px 0;
+        }
+        .tip-box .tip-label {
+            font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+            color: #ff6ec4; margin-bottom: 8px;
+        }
+        .tip-box p { font-size: 14.5px !important; color: #c0c8e0 !important; }
+
+        /* ===== CTA ===== */
+        .cta-section { text-align: center; margin-top: 44px; animation: fadeInUp .6s ease-out .6s both; }
+        .cta-button {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 18px 44px; font-size: 16px; font-weight: 700; color: #fff;
+            background: linear-gradient(135deg,#e91e90 0%,#00d4aa 50%,#1e6aff 100%);
+            background-size: 200% 200%;
+            border: none; border-radius: 14px; cursor: pointer; text-decoration: none;
+            transition: all .5s ease;
+            animation: gradientShift 4s ease-in-out infinite;
+            box-shadow: 0 8px 32px rgba(233,30,144,.25),0 4px 16px rgba(0,212,170,.15);
+        }
+        .cta-button:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 48px rgba(233,30,144,.35),0 6px 24px rgba(0,212,170,.25); }
+        @keyframes gradientShift { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+        .cta-subtitle { margin-top: 14px; font-size: 13.5px; color: #6b7394; }
+
+        /* ===== Contacts ===== */
+        .contacts {
+            text-align: center; margin-top: 48px; padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,.06);
+            animation: fadeInUp .6s ease-out .7s both;
+        }
+        .contact-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; }
+        .contact-link {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 14px; color: #9ba4bf; text-decoration: none;
+            padding: 10px 20px; border: 1px solid rgba(255,255,255,.08); border-radius: 10px;
+            transition: all .3s ease;
+        }
+        .contact-link:hover { border-color: rgba(0,212,170,.2); color: #c0c8e0; background: rgba(255,255,255,.03); }
+        .footer-brand { font-size: 13px; color: #4a5172; font-weight: 500; }
+        .footer-brand strong { color: #6b7394; font-weight: 700; }
+
+        /* ===== Animations ===== */
+        @keyframes fadeInUp   { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes fadeInDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+
+        /* ===== Responsive ===== */
+        @media(max-width:600px){
+            .container{padding:24px 16px 40px}
+            .card{padding:28px 20px}
+            .format-grid{grid-template-columns:1fr}
+            .contact-links{flex-direction:column;align-items:center}
+            .prompt-box{font-size:12.5px;padding:18px 16px}
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+<div class="bg-glow bg-glow-3"></div>
+
+<div class="container">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="header">
+        <div class="header-label">Подробный гайд</div>
+        <h1>
+            WB Card Generator PRO 2.0
+            <span>Как создавать продающие карточки для Wildberries с помощью AI</span>
+        </h1>
+        <p class="header-sub">
+            Пошаговая инструкция по работе с GPT-приложением,
+            которое превращает карточку товара в воронку продаж.
+        </p>
+        <div class="divider"></div>
+    </header>
+
+    <!-- ==================== ЧТО ЭТО ==================== -->
+    <div class="card">
+        <div class="card-icon teal">🤖</div>
+        <h2>Что такое <span class="hl-teal">WB Card Generator PRO 2.0</span></h2>
+        <p>
+            <strong>WB Card Generator PRO 2.0</strong> — это кастомный GPT (приложение на базе ChatGPT), специально обученный создавать продающие карточки товаров для Wildberries. Он работает прямо в интерфейсе ChatGPT — вы общаетесь с ним в чате, а он генерирует для вас готовые тексты, структуру слайдов, SEO-ядро и даже PDF-презентации.
+        </p>
+        <div class="gpt-badge">
+            <span>⚡</span> WB Card Generator PRO 2.0
+        </div>
+        <p>
+            В отличие от обычного ChatGPT, этот GPT уже содержит встроенные промты, шаблоны и логику продаж — вам не нужно быть экспертом в маркетинге или SEO. Просто опишите товар, и система сделает всё за вас.
+        </p>
+    </div>
+
+    <!-- ==================== ЧТО НУЖНО ==================== -->
+    <div class="card">
+        <div class="card-icon blue">🔑</div>
+        <h2>Что нужно <span class="hl-blue">для начала работы</span></h2>
+        <p>Для использования GPT-приложения вам понадобятся всего две вещи:</p>
+        <div class="feature-row">
+            <div class="dot pink"></div>
+            <span><strong>Аккаунт ChatGPT Plus</strong> — кастомные GPTs доступны на платном тарифе ChatGPT. Если у вас его нет, зарегистрируйтесь на <strong>chatgpt.com</strong> и оформите подписку.</span>
+        </div>
+        <div class="feature-row">
+            <div class="dot teal"></div>
+            <span><strong>Ссылка на приложение</strong> — после получения доступа вы переходите по ссылке, и GPT открывается в вашем интерфейсе ChatGPT, готовый к работе.</span>
+        </div>
+        <div class="tip-box">
+            <div class="tip-label">💡 Важно</div>
+            <p>GPT работает в браузере и в мобильном приложении ChatGPT. Никаких дополнительных программ устанавливать не нужно.</p>
+        </div>
+    </div>
+
+    <!-- ==================== ШАГ 1 ==================== -->
+    <div class="card">
+        <div class="step-num s1">1</div>
+        <h2>Откройте GPT и <span class="hl-pink">начните диалог</span></h2>
+        <p>
+            Перейдите по ссылке на приложение. Перед вами откроется чат с <strong>WB Card Generator PRO 2.0</strong>. GPT поприветствует вас и предложит начать работу.
+        </p>
+        <p>
+            В первом сообщении опишите ваш товар. Чем подробнее — тем точнее будет результат. Укажите:
+        </p>
+        <ul class="check-list">
+            <li>Название товара и категорию</li>
+            <li>Целевую аудиторию (кто покупает)</li>
+            <li>Ключевые преимущества и особенности</li>
+            <li>Материал, размеры, комплектацию — то, что важно покупателю</li>
+            <li>Чем отличаетесь от конкурентов (если знаете)</li>
+        </ul>
+        <div class="prompt-box">
+            <span class="comment">// Пример первого сообщения:</span><br><br>
+            Товар: набор кухонных полотенец из микрофибры, 6 шт.<br>
+            Аудитория: женщины 28–45, хозяйки, ценят практичность.<br>
+            Преимущества: впитывают в 5 раз больше воды, не оставляют ворса, быстро сохнут, 10 расцветок.<br>
+            Конкуренты: обычные хлопковые полотенца.
+        </div>
+    </div>
+
+    <!-- ==================== ШАГ 2 ==================== -->
+    <div class="card">
+        <div class="step-num s2">2</div>
+        <h2>Получите <span class="hl-teal">SEO-оптимизированный текст</span></h2>
+        <p>
+            На основе вашего описания GPT сгенерирует <strong>SEO-ядро карточки</strong>: заголовок с ключевыми словами, описание товара, характеристики. Все тексты уже оптимизированы под поисковые алгоритмы Wildberries.
+        </p>
+        <p>
+            Вы получите:
+        </p>
+        <div class="feature-row">
+            <div class="dot pink"></div>
+            <span><strong>Название карточки</strong> — с ключевыми запросами, по которым покупатели ищут ваш товар</span>
+        </div>
+        <div class="feature-row">
+            <div class="dot teal"></div>
+            <span><strong>Развёрнутое описание</strong> — продающий текст с SEO-ключами, структурированный для восприятия</span>
+        </div>
+        <div class="feature-row">
+            <div class="dot blue"></div>
+            <span><strong>Характеристики</strong> — заполненные поля для карточки WB</span>
+        </div>
+        <div class="tip-box">
+            <div class="tip-label">💡 Совет</div>
+            <p>Если хотите уточнить или скорректировать результат — просто напишите GPT, что изменить. Он моментально перегенерирует текст с учётом ваших правок.</p>
+        </div>
+    </div>
+
+    <!-- ==================== ШАГ 3 ==================== -->
+    <div class="card">
+        <div class="step-num s3">3</div>
+        <h2>Создайте <span class="hl-blue">продающие слайды</span></h2>
+        <p>
+            Это главная сила приложения. GPT строит <strong>6–8 слайдов по модели воронки продаж AIDA</strong> (Attention → Interest → Desire → Action). Каждый слайд — это отдельный экран в карточке товара на Wildberries.
+        </p>
+        <p>Для каждого слайда вы получаете:</p>
+        <div class="feature-row">
+            <div class="dot pink"></div>
+            <span><strong>Текст заголовка и подзаголовка</strong> — цепляющий, конкретный, с выгодами</span>
+        </div>
+        <div class="feature-row">
+            <div class="dot teal"></div>
+            <span><strong>Основной текст для слайда</strong> — короткий, ёмкий, продающий</span>
+        </div>
+        <div class="feature-row">
+            <div class="dot blue"></div>
+            <span><strong>Сценарий изображения</strong> — подробное описание того, что должно быть на фото или графике</span>
+        </div>
+        <div class="feature-row">
+            <div class="dot purple"></div>
+            <span><strong>Рекомендации по цветам и композиции</strong> — чтобы дизайнер или нейросеть сразу поняли задачу</span>
+        </div>
+
+        <div class="quote-block">
+            <p>Каждый слайд работает как шаг воронки: первый — привлекает внимание, последний — подталкивает к покупке. Между ними — выгоды, доказательства, эмоции.</p>
+        </div>
+
+        <div class="prompt-box">
+            <span class="comment">// Структура слайдов (пример):</span><br><br>
+            Слайд 1 — Главный оффер (захват внимания)<br>
+            Слайд 2 — Ключевая проблема покупателя<br>
+            Слайд 3 — Решение: ваш товар<br>
+            Слайд 4 — Преимущества и характеристики<br>
+            Слайд 5 — Социальное доказательство / сравнение<br>
+            Слайд 6 — Эмоция: результат использования<br>
+            Слайд 7 — Комплектация / что в упаковке<br>
+            Слайд 8 — Призыв к действию
+        </div>
+    </div>
+
+    <!-- ==================== ШАГ 4 ==================== -->
+    <div class="card">
+        <div class="step-num s4">4</div>
+        <h2>Сгенерируйте <span class="hl-purple">PDF-презентацию</span></h2>
+        <p>
+            После создания слайдов попросите GPT собрать всё в <strong>PDF-презентацию</strong>. Это готовый документ, который можно:
+        </p>
+        <div class="feature-row">
+            <div class="dot pink"></div>
+            <span>Передать дизайнеру как чёткое техническое задание</span>
+        </div>
+        <div class="feature-row">
+            <div class="dot teal"></div>
+            <span>Использовать как бриф для фотографа или нейросети</span>
+        </div>
+        <div class="feature-row">
+            <div class="dot blue"></div>
+            <span>Показать клиенту или партнёру как готовую концепцию</span>
+        </div>
+        <div class="feature-row">
+            <div class="dot purple"></div>
+            <span>Хранить как шаблон и быстро адаптировать под другие товары</span>
+        </div>
+
+        <div class="prompt-box">
+            <span class="comment">// Что написать GPT:</span><br><br>
+            Собери всё в PDF-презентацию: тексты, сценарии слайдов и рекомендации.
+        </div>
+    </div>
+
+    <!-- ==================== ШАГ 5 ==================== -->
+    <div class="card">
+        <div class="step-num s5">5</div>
+        <h2>Доработайте и <span class="hl-pink">запустите</span></h2>
+        <p>
+            Всё готово — осталось довести до идеала. GPT позволяет бесконечно уточнять и дорабатывать результат прямо в чате.
+        </p>
+        <p>Вы можете попросить:</p>
+        <ul class="check-list">
+            <li>Переписать отдельный слайд в другом стиле</li>
+            <li>Добавить больше эмоций или, наоборот, фактов</li>
+            <li>Сгенерировать промты для Midjourney / DALL·E по сценариям</li>
+            <li>Создать альтернативный вариант всей карточки</li>
+            <li>Адаптировать карточку под другую нишу или товар</li>
+        </ul>
+        <div class="tip-box">
+            <div class="tip-label">💡 Лайфхак</div>
+            <p>Начните с одного товара-лидера. Когда увидите рост конверсии — масштабируйте на весь ассортимент. GPT запоминает контекст беседы и может быстро адаптировать шаблон.</p>
+        </div>
+    </div>
+
+    <!-- ==================== ЧТО ГЕНЕРИРУЕТ ==================== -->
+    <div class="card">
+        <div class="card-icon teal">📋</div>
+        <h2>Полный список того, <span class="hl-teal">что создаёт GPT</span></h2>
+        <ul class="check-list">
+            <li><strong>SEO-заголовок</strong> — с ключевыми словами для поиска на WB</li>
+            <li><strong>Продающее описание</strong> — структурированный текст с выгодами</li>
+            <li><strong>Характеристики товара</strong> — готовые к заполнению на площадке</li>
+            <li><strong>6–8 слайдов по AIDA</strong> — тексты + сценарии изображений</li>
+            <li><strong>Сценарии фото/графики</strong> — что должно быть на каждом слайде</li>
+            <li><strong>Промты для нейросетей</strong> — для генерации изображений по сценариям</li>
+            <li><strong>PDF-презентация</strong> — готовый документ со всеми материалами</li>
+            <li><strong>Рекомендации по оформлению</strong> — цвета, шрифты, стиль подачи</li>
+        </ul>
+    </div>
+
+    <!-- ==================== ФОРМАТЫ ==================== -->
+    <div class="card">
+        <div class="card-icon blue">🔧</div>
+        <h2>Форматы <span class="hl-blue">работы</span></h2>
+        <p>Вы выбираете удобный формат — оба приведут к результату:</p>
+        <div class="format-grid">
+            <div class="format-item">
+                <div class="fmt-icon">🎯</div>
+                <h3>Сделаю за вас</h3>
+                <p>Вы отправляете информацию о товаре — получаете готовую карточку под ключ. Всю работу с GPT и доработку беру на себя.</p>
+            </div>
+            <div class="format-item">
+                <div class="fmt-icon">🛠</div>
+                <h3>AI-инструмент</h3>
+                <p>Вы получаете доступ к GPT-приложению и создаёте карточки самостоятельно. Безлимитно, для любого количества товаров.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ЧАСТЫЕ ВОПРОСЫ ==================== -->
+    <div class="card">
+        <div class="card-icon purple">❓</div>
+        <h2>Частые <span class="hl-purple">вопросы</span></h2>
+
+        <p><strong>Нужен ли опыт работы с ChatGPT?</strong></p>
+        <p>Нет. GPT настроен так, что вам достаточно описать товар простыми словами. Вся «магия» промтов уже встроена внутрь — вы просто общаетесь с ним как с живым маркетологом.</p>
+
+        <br>
+        <p><strong>Сколько карточек можно создать?</strong></p>
+        <p>При самостоятельном использовании — неограниченное количество. Каждый новый чат = новая карточка. Можно делать десятки карточек в день.</p>
+
+        <br>
+        <p><strong>GPT создаёт готовые изображения?</strong></p>
+        <p>GPT генерирует подробные сценарии и промты для создания изображений. Сами картинки вы можете сделать в Midjourney, DALL·E, Ideogram или передать сценарий дизайнеру.</p>
+
+        <br>
+        <p><strong>Подходит ли для Ozon и других маркетплейсов?</strong></p>
+        <p>GPT оптимизирован под Wildberries, но логика воронки продаж универсальна. Тексты и слайды можно адаптировать под любую площадку.</p>
+
+        <br>
+        <p><strong>Что, если результат мне не подходит?</strong></p>
+        <p>Вы можете просить GPT переделать любой элемент прямо в чате — столько раз, сколько нужно. Просто напишите, что хотите изменить.</p>
+    </div>
+
+    <!-- ==================== CTA ==================== -->
+    <div class="cta-section">
+        <h2 style="font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 12px;">Готовы начать?</h2>
+        <p style="font-size: 15px; color: #9ba4bf; margin-bottom: 28px; max-width: 520px; margin-left: auto; margin-right: auto; line-height: 1.7;">
+            Напишите мне, чтобы получить доступ к <strong style="color:#00d4aa;">WB Card Generator PRO 2.0</strong> или заказать создание карточки под ключ.
+        </p>
+        <a href="https://t.me/larisam740" class="cta-button" target="_blank">
+            Написать в Telegram →
+        </a>
+        <p class="cta-subtitle">Отвечаю в течение нескольких часов</p>
+    </div>
+
+    <!-- ==================== CONTACTS ==================== -->
+    <div class="contacts">
+        <div class="contact-links">
+            <a href="https://t.me/larisam740" class="contact-link" target="_blank">✈️&nbsp; @larisam740</a>
+            <a href="mailto:semiramida&@bk.ru" class="contact-link">✉️&nbsp; semiramida&@bk.ru</a>
+            <a href="https://chatgpt.com/g/g-699033410d488191a1e2d13411079c55-wb-card-generator-pro-2-0" class="contact-link" target="_blank">🤖&nbsp; Открыть GPT</a>
+        </div>
+        <p class="footer-brand"><strong>LarisaM Studio</strong> · 2026</p>
+    </div>
+
+</div>
+
+<script>
+    document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--x', ((e.clientX - r.left) / r.width * 100) + '%');
+            card.style.setProperty('--y', ((e.clientY - r.top) / r.height * 100) + '%');
+        });
+    });
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; }});
+    }, { threshold: .1, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.card').forEach(c => obs.observe(c));
+</script>
+
+</body>
+</html>
